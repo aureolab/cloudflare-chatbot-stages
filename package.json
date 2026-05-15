@@ -1,0 +1,21 @@
+{
+  "name": "cloudflare-chatbot-stages",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:1": "wrangler dev --config examples/01-inline-prompt/wrangler.jsonc",
+    "dev:2": "wrangler dev --config examples/02-context-file/wrangler.jsonc",
+    "dev:3": "wrangler dev --config examples/03-database/wrangler.jsonc",
+    "d1:init": "wrangler d1 execute chatbot-stage-3 --local --config examples/03-database/wrangler.jsonc --file examples/03-database/schema.sql && wrangler d1 execute chatbot-stage-3 --local --config examples/03-database/wrangler.jsonc --file examples/03-database/seed.sql",
+    "typecheck": "tsc --noEmit",
+    "check:1": "wrangler deploy --dry-run --config examples/01-inline-prompt/wrangler.jsonc",
+    "check:2": "wrangler deploy --dry-run --config examples/02-context-file/wrangler.jsonc",
+    "check:3": "wrangler deploy --dry-run --config examples/03-database/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260511.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.59.1"
+  }
+}
